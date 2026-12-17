@@ -16,9 +16,10 @@ const lines = readFileSync(inp, 'utf8').split('\\n');
 if (lines.at(-1) === '') lines.pop(); // ignore one trailing empty line
 
 const seen = new Set();
-const kept = lines.length ? [lines[0].replace(/\\r$/, '')] : [];
+const stripCR = (s) => (s.endsWith('\\r') ? s.slice(0, -1) : s);
+const kept = lines.length ? [stripCR(lines[0])] : [];
 for (let i = 1; i < lines.length; i++) {
-  const row = lines[i].replace(/\\r$/, ''); // whole-line comparison
+  const row = stripCR(lines[i]); // whole-line comparison, CRLF-safe
   if (!seen.has(row)) { seen.add(row); kept.push(row); }
 }
 writeFileSync(out, kept.length ? kept.join('\\n') + '\\n' : '');
